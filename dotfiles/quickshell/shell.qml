@@ -12,7 +12,6 @@ ShellRoot {
 
     readonly property real textSize: SettingsService.textSize
     property int targetWorkspace: 1
-    property bool wallpaperAvailable: false
 
     function switchWorkspace(workspace) {
         targetWorkspace = workspace
@@ -24,38 +23,8 @@ ShellRoot {
         command: ["hyprctl", "dispatch", "hl.dsp.focus({ workspace = " + String(targetWorkspace) + " })"]
     }
 
-    Process {
-        command: ["test", "-r", "/home/smoo/Pictures/Wallpapers/snow.png"]
-        running: true
-        onExited: exitCode => wallpaperAvailable = exitCode === 0
-    }
-
+    Wallpaper {}
     Notifications {}
-
-    Variants {
-        model: Quickshell.screens
-
-        PanelWindow {
-            required property var modelData
-
-            screen: modelData
-            anchors { top: true; bottom: true; left: true; right: true }
-            color: Style.background
-
-            WlrLayershell.namespace: "wallpaper"
-            WlrLayershell.layer: WlrLayer.Background
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-            exclusionMode: ExclusionMode.Ignore
-
-            Image {
-                anchors.fill: parent
-                source: wallpaperAvailable ? "file:///home/smoo/Pictures/Wallpapers/snow.png" : ""
-                fillMode: Image.PreserveAspectCrop
-                asynchronous: true
-                cache: true
-            }
-        }
-    }
 
     Variants {
         model: Quickshell.screens
@@ -89,6 +58,7 @@ ShellRoot {
                         height: 18
                         radius: 2
                         readonly property bool active: Hyprland.focusedWorkspace !== null && Hyprland.focusedWorkspace.id === modelData
+                        readonly property bool occupied: Hyprland.workspaces.values.some(workspace => workspace.id === modelData)
 
                         color: "transparent"
                         border.color: "transparent"
@@ -97,7 +67,7 @@ ShellRoot {
                         Text {
                             anchors.centerIn: parent
                             text: parent.active ? "󰝥" : modelData
-                            color: parent.active ? Style.barIcon : Style.barMuted
+                            color: parent.occupied ? Style.barIcon : Style.barMuted
                             font.family: Style.monoFont
                             font.pixelSize: root.textSize
                         }

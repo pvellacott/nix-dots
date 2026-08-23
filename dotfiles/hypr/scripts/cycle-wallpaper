@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+wallpaper_dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers"
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper"
+state_file="$state_dir/current"
+default_wallpaper="$wallpaper_dir/mountain6.png"
+
+# Keep using the existing misspelled filename until it is renamed.
+if [[ ! -f "$default_wallpaper" && -f "$wallpaper_dir/moutain6.png" ]]; then
+    default_wallpaper="$wallpaper_dir/moutain6.png"
+fi
+
+shopt -s nullglob
+wallpapers=("$wallpaper_dir"/*.{png,PNG,jpg,JPG,jpeg,JPEG,webp,WEBP,bmp,BMP})
+
+if (( ${#wallpapers[@]} == 0 )); then
+    notify-send "Wallpaper" "No images found in $wallpaper_dir"
+    exit 1
+fi
+
+mkdir -p "$state_dir"
+
+current=""
+if [[ -r "$state_file" ]]; then
+    IFS= read -r current < "$state_file" || true
+fi
+
+if [[ ! -f "$current" ]]; then
+    current="$default_wallpaper"
+fi
+if [[ ! -f "$current" ]]; then
+    current="${wallpapers[0]}"
+fi
+
+if [[ "${1:-}" != "--init" ]]; then
+    next=0
+    for i in "${!wallpapers[@]}"; do
+        if [[ "${wallpapers[$i]}" == "$current" ]]; then
+            next=$(( (i + 1) % ${#wallpapers[@]} ))
+            break
+        fi
+    done
+    current="${wallpapers[$next]}"
+fi
+
+printf '%s\n' "$current" > "$state_file.tmp"
+mv "$state_file.tmp" "$state_file"
