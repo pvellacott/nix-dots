@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, slippi, ... }:
 
 {
 
@@ -28,5 +28,6 @@
     mangohud
     # prismlauncher # Nixpkgs replacement for Omarchy's minecraft-launcher.
     protonup-qt
+    slippi.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }
