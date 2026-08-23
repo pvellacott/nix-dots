@@ -1,5 +1,8 @@
 { pkgs, slippi, ... }:
 
+let
+  slippiPackages = slippi.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
 
   services.xserver.videoDrivers = [ "amdgpu" ];
@@ -28,6 +31,14 @@
     mangohud
     # prismlauncher # Nixpkgs replacement for Omarchy's minecraft-launcher.
     protonup-qt
-    slippi.packages.${pkgs.stdenv.hostPlatform.system}.default
+    slippiPackages.default
+    (makeDesktopItem {
+      name = "slippi-launcher";
+      desktopName = "Slippi Launcher";
+      comment = "Play Super Smash Bros. Melee online";
+      exec = "slippi-launcher %U";
+      icon = "${slippiPackages.slippi-launcher}/share/icons/hicolor/512x512/apps/slippi-launcher.png";
+      categories = [ "Game" ];
+    })
   ];
 }
