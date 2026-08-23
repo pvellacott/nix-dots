@@ -121,7 +121,7 @@ Item {
                         }
                     }
 
-                    Slider {
+                    ThemedSlider {
                         id: brightnessSlider
                         Layout.fillWidth: true
                         from: 1

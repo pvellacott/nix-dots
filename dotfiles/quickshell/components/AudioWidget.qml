@@ -201,7 +201,7 @@ Item {
                             }
                         }
 
-                        Slider {
+                        ThemedSlider {
                             Layout.fillWidth: true
                             from: 0
                             to: 1
@@ -338,7 +338,7 @@ Item {
                             }
                         }
 
-                        Slider {
+                        ThemedSlider {
                             Layout.fillWidth: true
                             from: 0
                             to: 1

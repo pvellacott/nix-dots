@@ -54,6 +54,7 @@
       shellAliases = {
         rebuild = "sudo nixos-rebuild switch --flake 'path:/home/smoo/Projects/nix-dots#desktop'";
         rebuild-laptop = "sudo nixos-rebuild switch --flake 'path:/home/smoo/Projects/nix-dots#braptop'";
+        qsr = "quickshell kill && quickshell --daemonize -p ~/.config/quickshell";
         vim = "nvim";
         c = "opencode";
         ff = "fastfetch";
