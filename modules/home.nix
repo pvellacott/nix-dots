@@ -10,6 +10,7 @@
     xdg.configFile = {
       "quickshell".source = ../dotfiles/quickshell;
       "foot".source = ../dotfiles/foot;
+      "fastfetch".source = ../dotfiles/fastfetch;
       "rofi".source = ../dotfiles/rofi;
       "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Projects/nix-dots/dotfiles/nvim";
     };
@@ -55,6 +56,7 @@
         rebuild-laptop = "sudo nixos-rebuild switch --flake 'path:/home/smoo/Projects/nix-dots#braptop'";
         vim = "nvim";
         c = "opencode";
+        ff = "fastfetch";
         ls = "eza -lh --group-directories-first --icons=auto";
         lsa = "ls -a";
         lt = "eza --tree --level=2 --long --icons --git";
