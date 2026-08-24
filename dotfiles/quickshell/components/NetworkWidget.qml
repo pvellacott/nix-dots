@@ -21,8 +21,14 @@ Item {
     property string statusMessage: ""
     property bool scanning: false
     property bool networkEnabled: true
+    property string connectivity: "unknown"
     property string networkTarget: "on"
     property real maxPopupHeight: 700
+
+    readonly property bool internetUnavailable: networkEnabled
+        && connectionType !== "none"
+        && connectivity !== "full"
+        && connectivity !== "unknown"
 
     signal opened()
 
@@ -43,9 +49,18 @@ Item {
     height: networkIcon.implicitHeight
 
     function icon() {
+        if (internetUnavailable) return "󰖪"
         if (connectionType === "ethernet") return "󰈀"
         if (connectionType === "wifi") return "󰖩"
         return "󰖪"
+    }
+
+    function connectionLabel() {
+        if (!networkEnabled) return "Internet disabled"
+        if (connectionType === "none") return "Disconnected"
+        if (connectivity === "portal") return connectionName + " - Sign-in required"
+        if (internetUnavailable) return connectionName + " - No internet"
+        return connectionName
     }
 
     function refresh() {
@@ -120,9 +135,14 @@ Item {
 
     Process {
         id: readNetworking
-        command: ["nmcli", "networking"]
+        command: ["nmcli", "-t", "-f", "NETWORKING,CONNECTIVITY", "general"]
         stdout: StdioCollector {
-            onStreamFinished: networkEnabled = String(text).trim() === "enabled"
+            onStreamFinished: {
+                var parts = String(text).trim().split(":")
+                if (parts.length < 2) return
+                networkEnabled = parts[0] === "enabled"
+                connectivity = parts[1]
+            }
         }
     }
 
@@ -263,7 +283,7 @@ Item {
         id: networkIcon
         anchors.centerIn: parent
         text: root.icon()
-        color: Style.barIcon
+        color: root.internetUnavailable ? Style.critical : Style.barIcon
         font.family: Style.monoFont
         font.pixelSize: root.iconSize
 
@@ -352,7 +372,7 @@ Item {
 
                 Text {
                     Layout.fillWidth: true
-                    text: networkEnabled ? connectionName : "Internet disabled"
+                    text: root.connectionLabel()
                     color: Style.mutedForeground
                     font.family: Style.uiFont
                     font.pixelSize: 12

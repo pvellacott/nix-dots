@@ -10,6 +10,6 @@ return function(programs)
     --
     hl.on("hyprland.start", function ()
         hl.exec_cmd("command -v quickshell >/dev/null 2>&1 && quickshell -p ~/.config/quickshell")
-        hl.exec_cmd("command -v hypridle >/dev/null 2>&1 && hypridle")
+        hl.exec_cmd("command -v hypridle >/dev/null 2>&1 && (pidof hypridle >/dev/null || hypridle)")
     end)
 end

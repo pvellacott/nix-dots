@@ -43,20 +43,5 @@ in {
 
   home-manager.users.smoo = {
     xdg.configFile."hypr".source = hyprConfig;
-
-    systemd.user.services.hypridle = {
-      Unit = {
-        Description = "Hyprland idle daemon";
-        After = [ "graphical-session.target" ];
-        PartOf = [ "graphical-session.target" ];
-      };
-
-      Service = {
-        ExecStart = "${pkgs.hypridle}/bin/hypridle";
-        Restart = "on-failure";
-      };
-
-      Install.WantedBy = [ "graphical-session.target" ];
-    };
   };
 }

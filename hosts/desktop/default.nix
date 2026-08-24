@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 {
   imports = [
@@ -23,9 +23,8 @@
     options = [ "nofail" "x-gvfs-show" "x-gvfs-name=Games" ];
   };
 
-  services.displayManager.autoLogin = {
-    enable = true;
+  services.greetd.settings.initial_session = {
+    command = "${config.programs.hyprland.package}/bin/start-hyprland";
     user = "smoo";
   };
-  services.displayManager.defaultSession = "hyprland";
 }

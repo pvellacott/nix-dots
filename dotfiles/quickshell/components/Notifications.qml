@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Services.Notifications
 import Quickshell.Wayland
 import QtQuick
@@ -28,10 +29,58 @@ Item {
         return Quickshell.iconPath(source, true)
     }
 
+    function appIdentifier(value) {
+        return String(value || "")
+            .replace(/\.desktop$/i, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "")
+    }
+
+    function identifiersMatch(left, right) {
+        if (left.length < 3 || right.length < 3) return false
+        return left === right || left.endsWith(right) || right.endsWith(left)
+    }
+
+    function notificationToplevel(entry) {
+        var appIdentifiers = [appIdentifier(entry.desktopEntry), appIdentifier(entry.app)]
+        var bestMatch = null
+        var bestFocusHistory = Number.MAX_VALUE
+
+        for (var i = 0; i < Hyprland.toplevels.values.length; i++) {
+            var toplevel = Hyprland.toplevels.values[i]
+            var ipc = toplevel.lastIpcObject || ({})
+            var windowIdentifiers = [appIdentifier(ipc.class), appIdentifier(ipc.initialClass)]
+            var matches = appIdentifiers.some(function(appId) {
+                return windowIdentifiers.some(function(windowId) {
+                    return identifiersMatch(appId, windowId)
+                })
+            })
+
+            if (!matches || !toplevel.workspace) continue
+            if (toplevel.urgent) return toplevel
+
+            var focusHistory = Number(ipc.focusHistoryID)
+            if (!isFinite(focusHistory)) focusHistory = Number.MAX_VALUE
+            if (!bestMatch || focusHistory < bestFocusHistory) {
+                bestMatch = toplevel
+                bestFocusHistory = focusHistory
+            }
+        }
+
+        return bestMatch
+    }
+
+    function focusNotificationWorkspace(entry) {
+        var toplevel = notificationToplevel(entry)
+        if (toplevel && toplevel.workspace)
+            Hyprland.dispatch("hl.dsp.focus({ workspace = " + String(toplevel.workspace.id) + " })")
+    }
+
     function notificationSnapshot(notification) {
         return {
             notificationId: notification.id || 0,
             app: String(notification.appName || ""),
+            desktopEntry: String(notification.desktopEntry || ""),
             appIcon: String(notification.appIcon || ""),
             summary: String(notification.summary || ""),
             body: String(notification.body || "").replace(/<img[^>]*>/gi, ""),
@@ -82,6 +131,8 @@ Item {
 
         var entry = notificationModel.get(index)
         var ref = notificationRefs[entry.notificationId]
+
+        focusNotificationWorkspace(entry)
 
         try {
             if (ref && ref.actions) {
@@ -145,6 +196,7 @@ Item {
                         required property int index
                         required property int notificationId
                         required property string app
+                        required property string desktopEntry
                         required property string appIcon
                         required property string summary
                         required property string body

@@ -40,9 +40,15 @@
   #   useXkbConfig = true; # use xkb.options in tty.
   # };
 
-  # Window server stuff
-  services.xserver = {
+  services.greetd = {
     enable = true;
+    settings = {
+      terminal.vt = 1;
+      default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --user-menu --asterisks --cmd ${config.programs.hyprland.package}/bin/start-hyprland";
+        user = "greeter";
+      };
+    };
   };
 
   # Automatically clean old NixOS generations/store paths.
@@ -117,6 +123,7 @@
     git
     lazygit
     gcc
+    devenv
     tree-sitter
     ripgrep
     fd

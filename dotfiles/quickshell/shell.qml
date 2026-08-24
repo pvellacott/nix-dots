@@ -81,25 +81,9 @@ ShellRoot {
                 }
             }
 
-            Text {
-                id: clock
+            DateTimeWidget {
                 anchors.centerIn: parent
-                color: Style.barIcon
-                font.family: Style.monoFont
-                font.pixelSize: root.textSize
-
-                function updateTime() {
-                    text = Qt.formatDateTime(new Date(), "dddd HH:mm")
-                }
-
-                Component.onCompleted: updateTime()
-
-                Timer {
-                    interval: 1000
-                    running: true
-                    repeat: true
-                    onTriggered: clock.updateTime()
-                }
+                textSize: root.textSize
             }
 
             Row {
