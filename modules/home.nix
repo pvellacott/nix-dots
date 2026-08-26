@@ -57,6 +57,7 @@
         qsr = "quickshell kill && quickshell --daemonize -p ~/.config/quickshell";
         vim = "nvim";
         c = "opencode";
+        crunch = "nix shell nixpkgs#ffmpeg -c /home/smoo/Documents/Scripts/discord-crunch.sh";
         ff = "fastfetch";
         ls = "eza -lh --group-directories-first --icons=auto";
         lsa = "ls -a";

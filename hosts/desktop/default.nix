@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [
@@ -17,6 +17,7 @@
 
   # Desktop specific programs
   programs.obs-studio.enable = true;
+  environment.systemPackages = [ pkgs.kdePackages.kdenlive ];
 
   fileSystems."/media" = {
     fsType = "ext4";
