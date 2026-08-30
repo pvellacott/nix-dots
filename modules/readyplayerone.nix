@@ -29,7 +29,7 @@ in
   environment.systemPackages = with pkgs; [
     heroic
     mangohud
-    # prismlauncher # Nixpkgs replacement for Omarchy's minecraft-launcher.
+    # prismlauncher #Nixpkgs minecraft launcher
     protonup-qt
     slippiPackages.default
     (makeDesktopItem {

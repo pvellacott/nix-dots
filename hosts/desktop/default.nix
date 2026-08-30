@@ -4,6 +4,7 @@
   imports = [
     ../../configuration.nix
     ../../modules/readyplayerone.nix
+    ../../modules/virtualbox.nix
   ] ++ lib.optionals (builtins.pathExists ../../hardware-configuration.nix) [
     ../../hardware-configuration.nix
   ];
