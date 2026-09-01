@@ -19,7 +19,7 @@ return function(programs)
     hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
     hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 
-    local screenshot = [[bash -lc 'mkdir -p "$HOME/Pictures/Screenshots"; file="$HOME/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"; area="$(slurp)"; [ -n "$area" ] && grim -g "$area" "$file" && wl-copy < "$file" && notify-send "Screenshot saved" "$file"']]
+    local screenshot = [[bash -lc 'mkdir -p "$HOME/Pictures/Screenshots"; file="$HOME/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png"; area="$(slurp)"; if [ -n "$area" ] && grim -g "$area" "$file"; then wl-copy < "$file"; (action="$(notify-send -a Screenshot -i "$file" "Screenshot saved" "Click to edit: $file" -A "default=Edit")"; [ "$action" = "default" ] && exec satty --filename "$file" --output-filename "$file" --actions-on-enter save-to-clipboard --save-after-copy --copy-command wl-copy) >/dev/null 2>&1 & fi']]
     hl.bind("Print", hl.dsp.exec_cmd(screenshot))
 
     -- Move focus with mainMod + arrow keys

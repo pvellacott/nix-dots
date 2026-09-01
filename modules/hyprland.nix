@@ -33,6 +33,7 @@ in {
     # Screenshots, clipboard, and notifications
     grim
     slurp
+    satty
     wl-clipboard
     libnotify
 
