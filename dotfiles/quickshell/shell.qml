@@ -12,6 +12,7 @@ ShellRoot {
 
     readonly property real textSize: SettingsService.textSize
     property int targetWorkspace: 1
+    property bool barVisibilityInverted: false
 
     function switchWorkspace(workspace) {
         targetWorkspace = workspace
@@ -23,6 +24,14 @@ ShellRoot {
         command: ["hyprctl", "dispatch", "hl.dsp.focus({ workspace = " + String(targetWorkspace) + " })"]
     }
 
+    IpcHandler {
+        target: "bar"
+
+        function toggle() {
+            root.barVisibilityInverted = !root.barVisibilityInverted
+        }
+    }
+
     Wallpaper {}
     Notifications {}
 
@@ -31,8 +40,11 @@ ShellRoot {
 
         PanelWindow {
             required property var modelData
+            readonly property var hyprMonitor: Hyprland.monitorFor(modelData)
+            readonly property bool automaticallyVisible: !hyprMonitor || !hyprMonitor.activeWorkspace || !hyprMonitor.activeWorkspace.hasFullscreen
 
             screen: modelData
+            visible: root.barVisibilityInverted ? !automaticallyVisible : automaticallyVisible
             implicitHeight: 28
             anchors { top: true; left: true; right: true }
             color: "transparent"
