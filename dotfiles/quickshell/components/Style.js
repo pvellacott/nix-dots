@@ -5,7 +5,7 @@ var lightBar = true
 
 var background = "#131516"
 var barBackground = "transparent"
-var popupBackground = "#e6131516"
+var popupBackground = "#131516"
 var foreground = "#F8EBE3"
 var barTextOnDark = "#ffffff"
 var barTextOnLight = "#131516"
