@@ -42,6 +42,20 @@ ShellRoot {
             required property var modelData
             readonly property var hyprMonitor: Hyprland.monitorFor(modelData)
             readonly property bool automaticallyVisible: !hyprMonitor || !hyprMonitor.activeWorkspace || !hyprMonitor.activeWorkspace.hasFullscreen
+            readonly property var displayedWorkspaces: {
+                const workspaces = [1, 2, 3, 4, 5]
+                const focusedId = Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : 0
+
+                for (const workspace of Hyprland.workspaces.values) {
+                    if (workspace.id > 5 && !workspaces.includes(workspace.id))
+                        workspaces.push(workspace.id)
+                }
+
+                if (focusedId > 5 && !workspaces.includes(focusedId))
+                    workspaces.push(focusedId)
+
+                return workspaces.sort((a, b) => a - b)
+            }
 
             screen: modelData
             visible: root.barVisibilityInverted ? !automaticallyVisible : automaticallyVisible
@@ -60,7 +74,7 @@ ShellRoot {
                 spacing: 4
 
                 Repeater {
-                    model: [1, 2, 3, 4, 5]
+                    model: displayedWorkspaces
 
                     Rectangle {
                         id: workspaceButton
