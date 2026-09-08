@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export OLLAMA_HOST=127.0.0.1:11434
+export OLLAMA_BASE_URL=http://127.0.0.1:11434
+export DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/open-webui"
+log_dir="${XDG_STATE_HOME:-$HOME/.local/state}/ollama-launcher"
+mkdir -p "$log_dir"
+pids=()
+
+cleanup() {
+    if ((${#pids[@]})); then
+        kill "${pids[@]}" 2>/dev/null || true
+        wait "${pids[@]}" 2>/dev/null || true
+    fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+if ! curl --fail --silent --max-time 2 "$OLLAMA_BASE_URL/api/tags" >/dev/null; then
+    printf 'Starting Ollama (log: %s/ollama.log)...\n' "$log_dir"
+    nix shell nixpkgs#ollama -c ollama serve >"$log_dir/ollama.log" 2>&1 &
+    pids+=("$!")
+    ready=false
+    for ((attempt = 0; attempt < 600; attempt++)); do
+        if curl --fail --silent --max-time 2 "$OLLAMA_BASE_URL/api/tags" >/dev/null; then
+            ready=true
+            break
+        fi
+        if ! kill -0 "${pids[0]}" 2>/dev/null; then
+            break
+        fi
+        sleep 1
+    done
+    if [[ "$ready" != true ]]; then
+        printf 'Ollama did not start. Check %s/ollama.log\n' "$log_dir" >&2
+        exit 1
+    fi
+fi
+
+if ! curl --fail --silent --max-time 2 http://127.0.0.1:8080/health >/dev/null; then
+    printf 'Starting Open WebUI (log: %s/open-webui.log)...\n' "$log_dir"
+    NIXPKGS_ALLOW_UNFREE=1 nix shell --impure nixpkgs#open-webui \
+        -c open-webui serve --host 127.0.0.1 --port 8080 >"$log_dir/open-webui.log" 2>&1 &
+    pids+=("$!")
+fi
+
+printf '\nAvailable local models:\n'
+nix shell nixpkgs#ollama -c ollama list
+read -r -p 'Model to download (for example qwen3:8b; Enter to skip): ' model
+if [[ -n "$model" ]]; then
+    nix shell nixpkgs#ollama -c ollama pull "$model"
+fi
+
+printf '\nOpen http://localhost:8080 and select your model once the UI finishes starting.\n'
+if ((${#pids[@]})); then
+    printf 'Keep this terminal open. Ctrl+C stops the services started here.\n'
+    wait -n "${pids[@]}" || true
+    printf 'A service exited. Check the logs in %s\n' "$log_dir" >&2
+    exit 1
+fi
+printf 'Both services were already running; leaving them untouched.\n'

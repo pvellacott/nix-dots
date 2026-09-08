@@ -3,7 +3,7 @@
   description = "smoo NixOS config";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-opencode.url = "github:NixOS/nixpkgs/29588a7c62b4ef438e73b26bc6657eb439053dc0";
+    nixpkgs-opencode.url = "github:NixOS/nixpkgs/dc5d91f840324650bac8c379428c7037a416959a";
     slippi = {
       url = "github:lytedev/slippi-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -23,7 +23,7 @@
         name = "update-opencode";
         runtimeInputs = with pkgs; [ coreutils curl gnused jq nix ];
         text = ''
-          cutoff="$(date --utc --date='7 days ago' +'%Y-%m-%dT%H:%M:%SZ')"
+          cutoff="$(date --utc --date='0 days ago' +'%Y-%m-%dT%H:%M:%SZ')"
           revision="$(
             curl --fail --silent --show-error --get \
               'https://api.github.com/repos/NixOS/nixpkgs/commits' \

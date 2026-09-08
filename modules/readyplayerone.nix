@@ -14,6 +14,7 @@ in
 
   programs.steam = {
     enable = true;
+    extraCompatPackages = [ pkgs.proton-ge-bin ];
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
     gamescopeSession.enable = true;
@@ -30,7 +31,6 @@ in
     heroic
     mangohud
     # prismlauncher #Nixpkgs minecraft launcher
-    protonup-qt
     slippiPackages.default
     (makeDesktopItem {
       name = "slippi-launcher";

@@ -13,6 +13,14 @@
       "fastfetch".source = ../dotfiles/fastfetch;
       "rofi".source = ../dotfiles/rofi;
       "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Projects/nix-dots/dotfiles/nvim";
+      "scripts/ollama" = {
+        source = ../dotfiles/scripts/ollama;
+        executable = true;
+      };
+      "scripts/discord-crunch.sh" = {
+        source = ../dotfiles/scripts/discord-crunch.sh;
+        executable = true;
+      };
     };
 
     xdg.userDirs = {
@@ -57,7 +65,8 @@
         qsr = "quickshell kill && quickshell --daemonize -p ~/.config/quickshell";
         vim = "nvim";
         c = "opencode";
-        crunch = "nix shell nixpkgs#ffmpeg -c /home/smoo/Documents/Scripts/discord-crunch.sh";
+        ollama = "PATH=${pkgs.curl}/bin:$PATH ${pkgs.bash}/bin/bash ${config.xdg.configHome}/scripts/ollama";
+        crunch = "nix shell nixpkgs#ffmpeg -c ${pkgs.bash}/bin/bash ${config.xdg.configHome}/scripts/discord-crunch.sh";
         ff = "fastfetch";
         ls = "eza -lh --group-directories-first --icons=auto";
         lsa = "ls -a";
