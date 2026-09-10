@@ -19,7 +19,7 @@ Slider {
             width: control.visualPosition * parent.width
             height: parent.height
             radius: parent.radius
-            color: control.enabled ? Style.border : Style.dimForeground
+            color: control.enabled ? Style.accent : Style.dimForeground
         }
     }
 

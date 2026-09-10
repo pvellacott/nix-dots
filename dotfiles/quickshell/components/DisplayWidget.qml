@@ -54,6 +54,10 @@ Item {
         font.family: Style.monoFont
         font.pixelSize: root.iconSize
 
+        ActiveMenuIndicator {
+            visible: root.displayOpen
+        }
+
         MouseArea {
             anchors.fill: parent
             cursorShape: Qt.PointingHandCursor
@@ -66,10 +70,10 @@ Item {
 
         screen: root.shellScreen
         visible: root.displayOpen
-        implicitWidth: 300
-        implicitHeight: 170
+        implicitWidth: 280 + Style.padding * 2
+        implicitHeight: 150 + Style.padding * 2
         anchors { top: true; right: true }
-        margins { top: 42; right: 8 }
+        margins { top: 50; right: 24 }
         color: "transparent"
 
         WlrLayershell.namespace: "brightness-popup"
@@ -184,7 +188,7 @@ Item {
                                         Layout.preferredWidth: SettingsService.textSize === modelData ? 18 : 10
                                         Layout.preferredHeight: 3
                                         radius: 2
-                                        color: SettingsService.textSize === modelData ? Style.border : Style.inactiveBorder
+                                        color: SettingsService.textSize === modelData ? Style.accent : Style.inactiveBorder
                                     }
 
                                     Text {

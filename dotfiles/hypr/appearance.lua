@@ -11,7 +11,7 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = "rgb(A5B5AB)",
+            active_border   = "rgb(D8B878)",
             inactive_border = "rgb(35373A)",
         },
 
@@ -26,7 +26,7 @@ hl.config({
 
     group = {
         col = {
-            border_active   = "rgb(A5B5AB)",
+            border_active   = "rgb(D8B878)",
             border_inactive = "rgb(35373A)",
         },
     },

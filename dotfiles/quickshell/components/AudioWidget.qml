@@ -61,6 +61,10 @@ Item {
         font.family: Style.monoFont
         font.pixelSize: root.iconSize
 
+        ActiveMenuIndicator {
+            visible: root.audioOpen
+        }
+
         MouseArea {
             anchors.fill: parent
             acceptedButtons: Qt.LeftButton | Qt.RightButton
@@ -80,10 +84,10 @@ Item {
 
         screen: root.shellScreen
         visible: root.audioOpen
-        implicitWidth: 360
-        implicitHeight: Math.min(root.maxPopupHeight, root.shellScreen.height - 54, Math.max(280, audioContent.implicitHeight + Style.padding * 2 + 2))
+        implicitWidth: 340 + Style.padding * 2
+        implicitHeight: Math.min(root.maxPopupHeight, root.shellScreen.height - 62, Math.max(280, audioContent.implicitHeight + Style.padding * 2 + 2))
         anchors { top: true; right: true }
-        margins { top: 42; right: 12 }
+        margins { top: 50; right: 24 }
         color: "transparent"
 
         WlrLayershell.namespace: "volume-popup"

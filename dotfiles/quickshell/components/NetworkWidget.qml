@@ -287,6 +287,10 @@ Item {
         font.family: Style.monoFont
         font.pixelSize: root.iconSize
 
+        ActiveMenuIndicator {
+            visible: root.networkOpen
+        }
+
         MouseArea {
             anchors.fill: parent
             onClicked: togglePopup()
@@ -298,14 +302,14 @@ Item {
 
         screen: root.shellScreen
         visible: root.networkOpen
-        implicitWidth: 360
+        implicitWidth: 340 + Style.padding * 2
         implicitHeight: Math.min(
             root.maxPopupHeight,
-            root.shellScreen.height - 54,
-            Math.max(180, 126 + networkList.contentHeight + (pendingSsid.length > 0 ? 72 : 0) + (statusMessage.length > 0 ? 22 : 0))
+            root.shellScreen.height - 62,
+            Math.max(160, 106 + networkList.contentHeight + (pendingSsid.length > 0 ? 72 : 0) + (statusMessage.length > 0 ? 22 : 0)) + Style.padding * 2
         )
         anchors { top: true; right: true }
-        margins { top: 42; right: 12 }
+        margins { top: 50; right: 24 }
         color: "transparent"
 
         WlrLayershell.namespace: "network-popup"

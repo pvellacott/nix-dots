@@ -71,6 +71,10 @@ Item {
         font.family: Style.monoFont
         font.pixelSize: root.iconSize
 
+        ActiveMenuIndicator {
+            visible: root.powerOpen
+        }
+
         MouseArea {
             anchors.fill: parent
             cursorShape: Qt.PointingHandCursor
@@ -83,10 +87,10 @@ Item {
 
         screen: root.shellScreen
         visible: root.powerOpen
-        implicitWidth: 190
-        implicitHeight: 190
+        implicitWidth: 170 + Style.padding * 2
+        implicitHeight: 170 + Style.padding * 2
         anchors { top: true; right: true }
-        margins { top: 42; right: 12 }
+        margins { top: 50; right: 24 }
         color: "transparent"
 
         WlrLayershell.namespace: "power-popup"

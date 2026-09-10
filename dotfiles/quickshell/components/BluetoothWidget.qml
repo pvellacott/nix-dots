@@ -75,6 +75,10 @@ Item {
         font.family: Style.monoFont
         font.pixelSize: root.iconSize
 
+        ActiveMenuIndicator {
+            visible: root.bluetoothOpen
+        }
+
         MouseArea {
             anchors.fill: parent
             onClicked: togglePopup()
@@ -86,10 +90,10 @@ Item {
 
         screen: root.shellScreen
         visible: root.bluetoothOpen
-        implicitWidth: 320
-        implicitHeight: scanning ? 360 : statusMessage.length > 0 ? 160 : 132
+        implicitWidth: 300 + Style.padding * 2
+        implicitHeight: (scanning ? 340 : statusMessage.length > 0 ? 140 : 112) + Style.padding * 2
         anchors { top: true; right: true }
-        margins { top: 42; right: 12 }
+        margins { top: 50; right: 24 }
         color: "transparent"
 
         WlrLayershell.namespace: "bluetooth-popup"

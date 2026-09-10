@@ -61,6 +61,7 @@ ShellRoot {
             visible: root.barVisibilityInverted ? !automaticallyVisible : automaticallyVisible
             implicitHeight: 28
             anchors { top: true; left: true; right: true }
+            margins.top: 3
             color: "transparent"
 
             WlrLayershell.namespace: "bar"

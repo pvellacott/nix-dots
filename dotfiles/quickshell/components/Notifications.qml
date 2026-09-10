@@ -236,8 +236,8 @@ Item {
                             readonly property string iconSource: notificationImageSource(notificationSlot.image.length > 0 ? notificationSlot.image : notificationSlot.appIcon)
                             readonly property color accent: notificationSlot.urgency === NotificationUrgency.Critical ? Style.critical : Style.border
 
-                            implicitWidth: 420
-                            implicitHeight: Math.max(110, notificationContent.implicitHeight + 20)
+                            implicitWidth: 400 + Style.padding * 2
+                            implicitHeight: Math.max(90, notificationContent.implicitHeight) + Style.padding * 2
                             radius: Style.radius
                             color: Style.popupBackground
                             border.color: accent
