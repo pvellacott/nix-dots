@@ -1,5 +1,6 @@
 import Quickshell.Io
 import QtQuick
+import qs.services
 import "Style.js" as Style
 
 Item {
@@ -36,7 +37,7 @@ Item {
 
         anchors.centerIn: parent
         text: "󰅶"
-        color: root.active ? Style.barIcon : Style.barMuted
+        color: root.active ? SettingsService.barIcon : SettingsService.barMuted
         font.family: Style.monoFont
         font.pixelSize: root.iconSize
     }

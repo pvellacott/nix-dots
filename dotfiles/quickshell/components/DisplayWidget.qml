@@ -50,7 +50,7 @@ Item {
 
         anchors.centerIn: parent
         text: "󰍹"
-        color: Style.barIcon
+        color: SettingsService.barIcon
         font.family: Style.monoFont
         font.pixelSize: root.iconSize
 

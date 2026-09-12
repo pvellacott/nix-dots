@@ -9,7 +9,7 @@ Text {
 
     visible: BatteryService.available
     text: batteryIcon() + " " + BatteryService.percent + "%"
-    color: Style.barIcon
+    color: SettingsService.barIcon
     font.family: Style.monoFont
     font.pixelSize: textSize
 

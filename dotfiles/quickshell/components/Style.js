@@ -1,19 +1,13 @@
 .pragma library
 
-// true for light wallpapers, false for dark wallpapers.
-var lightBar = true
-
 var background = "#131516"
 var barBackground = "transparent"
 var popupBackground = "#181818"
 var foreground = "#EEEEEE"
 var barTextOnDark = "#ffffff"
 var barTextOnLight = "#131516"
-var barText = lightBar ? barTextOnLight : barTextOnDark
-var barIcon = barText
 var barMutedOnDark = "#819890"
 var barMutedOnLight = "#414744"
-var barMuted = lightBar ? barMutedOnLight : barMutedOnDark
 var mutedForeground = "#B8B8B8"
 var dimForeground = "#888888"
 var border = "#686868"

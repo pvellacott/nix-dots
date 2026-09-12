@@ -1,4 +1,5 @@
 import QtQuick
+import qs.services
 import "Style.js" as Style
 
 Item {
@@ -25,7 +26,7 @@ Item {
         id: clock
 
         anchors.centerIn: parent
-        color: Style.barIcon
+        color: SettingsService.barIcon
         font.family: Style.monoFont
         font.pixelSize: root.textSize
 

@@ -23,7 +23,7 @@ in {
     # Desktop shell / application launcher
     foot
     quickshell
-    rofi
+    fuzzel
 
     # Session management
     hyprlock

@@ -30,6 +30,10 @@ ShellRoot {
         function toggle() {
             root.barVisibilityInverted = !root.barVisibilityInverted
         }
+
+        function toggleColors() {
+            SettingsService.toggleBarColors()
+        }
     }
 
     Wallpaper {}
@@ -94,7 +98,7 @@ ShellRoot {
                         Text {
                             anchors.centerIn: parent
                             text: parent.active ? "󰝥" : modelData
-                            color: parent.occupied ? Style.barIcon : Style.barMuted
+                            color: parent.occupied ? SettingsService.barIcon : SettingsService.barMuted
                             font.family: Style.monoFont
                             font.pixelSize: root.textSize
                         }

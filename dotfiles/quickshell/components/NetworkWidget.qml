@@ -5,6 +5,7 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import qs.services
 import "Style.js" as Style
 
 Item {
@@ -283,7 +284,7 @@ Item {
         id: networkIcon
         anchors.centerIn: parent
         text: root.icon()
-        color: root.internetUnavailable ? Style.critical : Style.barIcon
+        color: root.internetUnavailable ? Style.critical : SettingsService.barIcon
         font.family: Style.monoFont
         font.pixelSize: root.iconSize
 

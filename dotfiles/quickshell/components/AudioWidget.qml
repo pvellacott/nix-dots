@@ -5,6 +5,7 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import qs.services
 import "Style.js" as Style
 
 Item {
@@ -57,7 +58,7 @@ Item {
 
         anchors.centerIn: parent
         text: "󰋋"
-        color: Style.barIcon
+        color: SettingsService.barIcon
         font.family: Style.monoFont
         font.pixelSize: root.iconSize
 

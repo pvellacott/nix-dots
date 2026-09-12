@@ -61,8 +61,8 @@ hl.window_rule({
 -- overlayLayerRule:set_enabled(false)
 
 hl.layer_rule({
-    name = "soft-rofi-animation",
-    match = { namespace = "^rofi$" },
+    name = "soft-fuzzel-animation",
+    match = { namespace = "^fuzzel$" },
 
     animation = "fade",
 })

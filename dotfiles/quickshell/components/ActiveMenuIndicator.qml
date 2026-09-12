@@ -1,5 +1,5 @@
 import QtQuick
-import "Style.js" as Style
+import qs.services
 
 Rectangle {
     anchors.top: parent.bottom
@@ -8,5 +8,5 @@ Rectangle {
     width: 10
     height: 2
     radius: 1
-    color: Style.barIcon
+    color: SettingsService.barIcon
 }
