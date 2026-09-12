@@ -41,6 +41,17 @@ hl.window_rule({
     float = true,
 })
 
+hl.window_rule({
+    name = "firefox-picture-in-picture",
+    match = {
+        class = "^firefox$",
+        title = "^Picture-in-Picture$",
+    },
+
+    float = true,
+    pin = true,
+})
+
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",
