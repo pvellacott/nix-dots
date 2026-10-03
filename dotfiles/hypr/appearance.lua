@@ -68,7 +68,7 @@ hl.window_rule({
 hl.window_rule({
     opacity = "1.0 override 1.0 override",
     match = {
-        class = "^(gimp|com.github.xournalpp.xournalpp|nwg-look|system-config-printer)$",
+        class = "^(gimp|com.github.xournalpp.xournalpp|nwg-look|system-config-printer|foot|footclient)$",
     },
 })
 

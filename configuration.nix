@@ -2,11 +2,12 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, opencodePkgs, pkgs, ... }:
+{ config, lib, opencodePkgs, claudePkgs, pkgs, ... }:
 
 {
   imports = [
     ./modules/hyprland.nix
+    ./modules/knobwm.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -45,7 +46,7 @@
     settings = {
       terminal.vt = 1;
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --user-menu --asterisks --cmd ${config.programs.hyprland.package}/bin/start-hyprland";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --user-menu --asterisks --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd ${config.programs.hyprland.package}/bin/start-hyprland";
         user = "greeter";
       };
     };
@@ -128,6 +129,8 @@
     ripgrep
     fd
     opencodePkgs.opencode
+    # checking this sus program out
+    claudePkgs.claude
 
     # Utilities
     fastfetch

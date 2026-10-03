@@ -25,8 +25,9 @@
     options = [ "nofail" "x-gvfs-show" "x-gvfs-name=Games" ];
   };
 
-  services.greetd.settings.initial_session = {
-    command = "${config.programs.hyprland.package}/bin/start-hyprland";
-    user = "smoo";
-  };
+  # Add this to skip login after decrypt (for now thats straight into Hyprland)
+  # services.greetd.settings.initial_session = {
+  #   command = "${config.programs.hyprland.package}/bin/start-hyprland";
+  #   user = "smoo";
+  # };
 }

@@ -1,0 +1,20 @@
+# Select an area, save it to ~/Pictures/Screenshots and copy it to the
+# clipboard; clicking the notification opens it in satty to edit.
+# The same steps as the Print binding in dotfiles/hypr/keybindings.lua.
+dir="$HOME/Pictures/Screenshots"
+file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+mkdir -p "$dir"
+
+# Escape in slurp cancels without taking a screenshot.
+area="$(slurp)" || exit 0
+grim -g "$area" "$file"
+wl-copy < "$file"
+
+# Wait for a click in the background so the binding returns straight away.
+(
+    action="$(notify-send -a Screenshot -i "$file" "Screenshot saved" "Click to edit: $file" -A "default=Edit")"
+    if [[ $action == default ]]; then
+        exec satty --filename "$file" --output-filename "$file" \
+            --actions-on-enter save-to-clipboard --save-after-copy --copy-command wl-copy
+    fi
+) >/dev/null 2>&1 &

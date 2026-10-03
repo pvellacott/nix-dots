@@ -8,16 +8,24 @@
       url = "github:lytedev/slippi-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Local checkout, copied into the store when locked: run
+    # nix flake update knobwm after changing knobwm to pick up the changes.
+    knobwm = {
+      url = "path:/home/smoo/Projects/knobwm";
+      flake = false;
+    };
+    claude-code.url = "github:ryoppippi/nix-claude-code";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = { nixpkgs, nixpkgs-opencode, slippi, home-manager, ... }:
+  outputs = { nixpkgs, nixpkgs-opencode, slippi, knobwm, claude-code, home-manager, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       opencodePkgs = nixpkgs-opencode.legacyPackages.${system};
+      claudePkgs = claude-code.packages.${system};
 
       updateOpencode = pkgs.writeShellApplication {
         name = "update-opencode";
@@ -58,7 +66,7 @@
       mkHost = hostname:
         nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit opencodePkgs slippi; };
+          specialArgs = { inherit opencodePkgs claudePkgs slippi knobwm; };
           modules = [
             ./hosts/${hostname}
             ./modules/home.nix

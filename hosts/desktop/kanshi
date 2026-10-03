@@ -1,0 +1,6 @@
+# knobwm output modes for this machine (River's counterpart to monitors.lua).
+# A profile applies when exactly its outputs are connected.
+
+profile desktop {
+    output DP-2 mode 2560x1440@143.912Hz position 0,0 scale 1
+}

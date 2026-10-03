@@ -1,0 +1,25 @@
+# swaylock for knobwm sessions, styled after dotfiles/hypr/hyprlock.conf.
+image=/home/smoo/Pictures/Wallpapers/snow.png
+scaling=fill
+indicator-radius=60
+indicator-thickness=6
+inside-color=0d0f10cc
+inside-clear-color=0d0f10cc
+inside-ver-color=0d0f10cc
+inside-wrong-color=0d0f10cc
+ring-color=A5B5AB
+ring-clear-color=A5B5AB
+ring-ver-color=A5B5AB
+ring-wrong-color=F0334A
+key-hl-color=F8EBE3
+bs-hl-color=F0334A
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+separator-color=00000000
+text-color=F8EBE3
+text-clear-color=F8EBE3
+text-ver-color=F8EBE3
+text-wrong-color=F0334A
+font=JetBrainsMono Nerd Font
