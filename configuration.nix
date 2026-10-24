@@ -6,7 +6,7 @@
 
 {
   imports = [
-    ./modules/hyprland.nix
+    ./modules/sway.nix
     ./modules/knobwm.nix
   ];
 
@@ -20,6 +20,14 @@
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
   networking.nameservers = [ "1.1.1.1" "1.0.0.1" ];
+
+  # Memba, log in with `mullvad account login <number>`.
+  services.mullvad-vpn = {
+    enable = true;
+    package = pkgs.mullvad-vpn;
+  };
+
+  services.resolved.enable = true;
 
   hardware.bluetooth = {
     enable = true;
@@ -45,10 +53,8 @@
     enable = true;
     settings = {
       terminal.vt = 1;
-      default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --user-menu --asterisks --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd ${config.programs.hyprland.package}/bin/start-hyprland";
-        user = "greeter";
-      };
+      # The tuigreet command is in modules/knobwm.nix, since knobwm is its default session.
+      default_session.user = "greeter";
     };
   };
 

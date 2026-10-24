@@ -1,5 +1,5 @@
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.I3
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
@@ -7,28 +7,18 @@ import "components"
 import "components/Style.js" as Style
 import qs.services
 
+// Workspace state comes from sway's IPC socket through Quickshell.I3.
 ShellRoot {
     id: root
 
     readonly property real textSize: SettingsService.textSize
-    property int targetWorkspace: 1
-    property bool barVisibilityInverted: false
-
-    function switchWorkspace(workspace) {
-        targetWorkspace = workspace
-        if (!switchWorkspaceProcess.running) switchWorkspaceProcess.running = true
-    }
-
-    Process {
-        id: switchWorkspaceProcess
-        command: ["hyprctl", "dispatch", "hl.dsp.focus({ workspace = " + String(targetWorkspace) + " })"]
-    }
+    property bool barHidden: false
 
     IpcHandler {
         target: "bar"
 
         function toggle() {
-            root.barVisibilityInverted = !root.barVisibilityInverted
+            root.barHidden = !root.barHidden
         }
 
         function toggleColors() {
@@ -44,25 +34,20 @@ ShellRoot {
 
         PanelWindow {
             required property var modelData
-            readonly property var hyprMonitor: Hyprland.monitorFor(modelData)
-            readonly property bool automaticallyVisible: !hyprMonitor || !hyprMonitor.activeWorkspace || !hyprMonitor.activeWorkspace.hasFullscreen
             readonly property var displayedWorkspaces: {
                 const workspaces = [1, 2, 3, 4, 5]
-                const focusedId = Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : 0
 
-                for (const workspace of Hyprland.workspaces.values) {
-                    if (workspace.id > 5 && !workspaces.includes(workspace.id))
-                        workspaces.push(workspace.id)
+                for (const workspace of I3.workspaces.values) {
+                    if (workspace.number > 5 && !workspaces.includes(workspace.number))
+                        workspaces.push(workspace.number)
                 }
-
-                if (focusedId > 5 && !workspaces.includes(focusedId))
-                    workspaces.push(focusedId)
 
                 return workspaces.sort((a, b) => a - b)
             }
 
             screen: modelData
-            visible: root.barVisibilityInverted ? !automaticallyVisible : automaticallyVisible
+            // Sway already draws fullscreen windows over the bar's layer.
+            visible: !root.barHidden
             implicitHeight: 28
             anchors { top: true; left: true; right: true }
             margins.top: 3
@@ -88,8 +73,8 @@ ShellRoot {
                         width: 18
                         height: 18
                         radius: 2
-                        readonly property bool active: Hyprland.focusedWorkspace !== null && Hyprland.focusedWorkspace.id === modelData
-                        readonly property bool occupied: Hyprland.workspaces.values.some(workspace => workspace.id === modelData)
+                        readonly property bool active: I3.focusedWorkspace !== null && I3.focusedWorkspace.number === modelData
+                        readonly property bool occupied: I3.workspaces.values.some(workspace => workspace.number === modelData)
 
                         color: "transparent"
                         border.color: "transparent"
@@ -106,7 +91,7 @@ ShellRoot {
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: root.switchWorkspace(workspaceButton.modelData)
+                            onClicked: I3.dispatch("workspace number " + workspaceButton.modelData)
                         }
                     }
                 }

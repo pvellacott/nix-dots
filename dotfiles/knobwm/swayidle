@@ -1,0 +1,8 @@
+# Idle behaviour for knobwm sessions, read by swayidle, like dotfiles/sway/swayidle:
+# lock after 5 minutes, screen off at 5.5, suspend at 30, and lock
+# before any suspend. loginctl lock-session sends the 'lock' event below.
+timeout 300 'loginctl lock-session'
+timeout 330 'wlopm --off "*"' resume 'wlopm --on "*"'
+timeout 1800 'systemctl suspend'
+before-sleep 'loginctl lock-session'
+lock 'swaylock -f'

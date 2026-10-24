@@ -1,6 +1,5 @@
 import Quickshell
 import Quickshell.Bluetooth
-import Quickshell.Hyprland
 import Quickshell.Wayland
 import QtQuick
 import QtQuick.Controls
@@ -31,8 +30,8 @@ Item {
         onActivated: closePopup()
     }
 
-    HyprlandFocusGrab {
-        windows: [bluetoothPopupWindow]
+    DismissLayer {
+        shellScreen: root.shellScreen
         active: root.bluetoothOpen
         onCleared: root.closePopup()
     }

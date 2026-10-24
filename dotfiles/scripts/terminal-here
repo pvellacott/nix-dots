@@ -1,0 +1,20 @@
+# Open foot in the directory of the focused terminal's shell; anything else
+# opens in $HOME. knobwm passes the focused window's process in
+# KNOBWM_FOCUSED_PID, and sway is asked over its IPC socket.
+dir=$HOME
+focused_pid=${KNOBWM_FOCUSED_PID-}
+if [[ -z $focused_pid && -n ${SWAYSOCK-} ]]; then
+    focused_pid=$(swaymsg -t get_tree | jq -r '.. | select(.focused? == true) | .pid // empty' || true)
+fi
+if [[ -n $focused_pid ]]; then
+    shell_pid=$(pgrep -P "$focused_pid" | tail -n1 || true)
+    if [[ -n $shell_pid ]]; then
+        cwd=$(readlink -f "/proc/$shell_pid/cwd" || true)
+        shell=$(readlink -f "/proc/$shell_pid/exe" || true)
+        # Only trust a real shell, not e.g. a program running in the terminal.
+        if grep -Fqx "$shell" /etc/shells && [[ -d $cwd ]]; then
+            dir=$cwd
+        fi
+    fi
+fi
+exec foot --working-directory="$dir"

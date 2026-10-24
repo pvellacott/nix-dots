@@ -1,6 +1,6 @@
 { config, lib, pkgs, knobwm, ... }:
 
-# knobwm made on top of river. for now we keeping this as a secondary de. in tuigreet's session menu (F3).
+# knobwm made on top of river. It's the default session; Sway is still in tuigreet's session menu (F3).
 # The package and its session script come from the knobwm repository.
 let
   knobwmPackage = pkgs.callPackage "${knobwm}/nix/package.nix" { };
@@ -10,23 +10,20 @@ let
     boxtop = ../hosts/desktop/kanshi;
   };
   kanshiConfig = kanshiConfigs.${config.networking.hostName} or null;
-
-  # knobwm bindings can't run shell syntax, so the Print screenshot is a command.
-  screenshot = pkgs.writeShellApplication {
-    name = "screenshot";
-    runtimeInputs = with pkgs; [ coreutils grim libnotify satty slurp wl-clipboard ];
-    text = builtins.readFile ../dotfiles/knobwm/screenshot;
-  };
-
-  # knobwm's version of dotfiles/hypr/scripts/terminal-cwd.
-  terminalHere = pkgs.writeShellApplication {
-    name = "terminal-here";
-    runtimeInputs = with pkgs; [ coreutils foot gnugrep procps ];
-    text = builtins.readFile ../dotfiles/knobwm/terminal-here;
-  };
 in {
   services.displayManager.sessionPackages = [ knobwmPackage ];
-  environment.systemPackages = [ knobwmPackage screenshot terminalHere ];
+
+  # knobwm is the default session; F3 picks another
+  services.greetd.settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --user-menu --asterisks --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd ${knobwmPackage}/bin/start-knobwm";
+  environment.systemPackages = [ knobwmPackage ]
+    # knobwm session programs, started by dotfiles/knobwm/autostart. River there for knob
+    ++ (with pkgs; [
+      kanshi
+      quickshell
+      swayidle
+      swaylock
+      wlopm
+    ]);
 
   security.pam.services.swaylock = { };
 
@@ -43,7 +40,12 @@ in {
   home-manager.users.smoo.xdg.configFile = {
     "knobwm/knobwm.conf".source = ../dotfiles/knobwm/knobwm.conf;
     "knobwm/knobwm.bindings".source = ../dotfiles/knobwm/knobwm.bindings;
-    "swaylock/config".source = ../dotfiles/knobwm/swaylock;
+    "knobwm/autostart" = {
+      source = ../dotfiles/knobwm/autostart;
+      executable = true;
+    };
+    "knobwm/swayidle".source = ../dotfiles/knobwm/swayidle;
+    "knobwm/quickshell".source = ../dotfiles/knobwm/quickshell;
     # xdg-desktop-portal-wlr reads a file named after XDG_CURRENT_DESKTOP first.
     "xdg-desktop-portal-wlr/knobwm".source = ../dotfiles/knobwm/portal-wlr.conf;
   } // lib.optionalAttrs (kanshiConfig != null) {

@@ -1,5 +1,4 @@
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Wayland
 import QtQuick
 import QtQuick.Controls
@@ -39,8 +38,8 @@ Item {
         onActivated: closePopup()
     }
 
-    HyprlandFocusGrab {
-        windows: [displayPopupWindow]
+    DismissLayer {
+        shellScreen: root.shellScreen
         active: root.displayOpen
         onCleared: root.closePopup()
     }

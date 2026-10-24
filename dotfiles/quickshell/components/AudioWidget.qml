@@ -1,5 +1,4 @@
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Services.Pipewire
 import Quickshell.Wayland
 import QtQuick
@@ -47,8 +46,8 @@ Item {
         onActivated: closePopup()
     }
 
-    HyprlandFocusGrab {
-        windows: [audioPopupWindow]
+    DismissLayer {
+        shellScreen: root.shellScreen
         active: root.audioOpen
         onCleared: root.closePopup()
     }
@@ -86,7 +85,7 @@ Item {
         screen: root.shellScreen
         visible: root.audioOpen
         implicitWidth: 340 + Style.padding * 2
-        implicitHeight: Math.min(root.maxPopupHeight, root.shellScreen.height - 62, Math.max(280, audioContent.implicitHeight + Style.padding * 2 + 2))
+        implicitHeight: Math.min(root.maxPopupHeight, (root.shellScreen?.height ?? root.maxPopupHeight) - 62, Math.max(280, audioContent.implicitHeight + Style.padding * 2 + 2))
         anchors { top: true; right: true }
         margins { top: 50; right: 24 }
         color: "transparent"

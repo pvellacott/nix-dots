@@ -1,5 +1,4 @@
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
@@ -38,7 +37,7 @@ Item {
     }
 
     function commandForAction(action) {
-        if (action === "lock") return ["bash", "-c", "pidof hyprlock || hyprlock"]
+        if (action === "lock") return ["bash", "-c", "pidof swaylock || swaylock -f"]
         if (action === "sleep") return ["systemctl", "suspend"]
         if (action === "shutdown") return ["systemctl", "poweroff"]
         if (action === "reboot") return ["systemctl", "reboot"]
@@ -52,8 +51,8 @@ Item {
         onActivated: closePopup()
     }
 
-    HyprlandFocusGrab {
-        windows: [powerPopupWindow]
+    DismissLayer {
+        shellScreen: root.shellScreen
         active: root.powerOpen
         onCleared: root.closePopup()
     }

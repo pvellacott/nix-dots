@@ -124,8 +124,8 @@
     "knobwm": {
       "flake": false,
       "locked": {
-        "lastModified": 1790981153,
-        "narHash": "sha256-8wcPKwdk0blAxeaFBF5E08g2goxyY7fDGZ/IkkeM1tk=",
+        "lastModified": 1791176146,
+        "narHash": "sha256-lGFM91ETEGB5qdyCHMqvX/iN17yf+UU4LpwtLGM2C7g=",
         "path": "/home/smoo/Projects/knobwm",
         "type": "path"
       },

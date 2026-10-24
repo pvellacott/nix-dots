@@ -1,5 +1,4 @@
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
@@ -40,8 +39,8 @@ Item {
         onActivated: closePopup()
     }
 
-    HyprlandFocusGrab {
-        windows: [networkPopupWindow]
+    DismissLayer {
+        shellScreen: root.shellScreen
         active: root.networkOpen
         onCleared: root.closePopup()
     }
@@ -306,7 +305,7 @@ Item {
         implicitWidth: 340 + Style.padding * 2
         implicitHeight: Math.min(
             root.maxPopupHeight,
-            root.shellScreen.height - 62,
+            (root.shellScreen?.height ?? root.maxPopupHeight) - 62,
             Math.max(160, 106 + networkList.contentHeight + (pendingSsid.length > 0 ? 72 : 0) + (statusMessage.length > 0 ? 22 : 0)) + Style.padding * 2
         )
         anchors { top: true; right: true }

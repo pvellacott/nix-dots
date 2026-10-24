@@ -27,6 +27,7 @@ launch = Super+e thunar
 launch = Super+b firefox
 launch = Super+Ctrl+l loginctl lock-session
 launch = Print screenshot
+launch = Super+Ctrl+space cycle-wallpaper
 
 # Media and hardware keys.
 launch locked repeat = XF86AudioRaiseVolume wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+

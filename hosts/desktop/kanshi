@@ -1,4 +1,3 @@
-# knobwm output modes for this machine (River's counterpart to monitors.lua).
 # A profile applies when exactly its outputs are connected.
 
 profile desktop {

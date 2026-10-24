@@ -7,12 +7,34 @@
   home-manager.users.smoo = { config, pkgs, ... }: {
     home.stateVersion = "26.05";
 
+    # Commands bound in both sway and knobwm, whose bindings can't run shell syntax.
+    home.packages = [
+      # The bar's wallpaper changer. It writes the state file that the bar's
+      # components/Wallpaper.qml watches.
+      (pkgs.writeShellApplication {
+        name = "cycle-wallpaper";
+        runtimeInputs = with pkgs; [ coreutils libnotify ];
+        text = builtins.readFile ../dotfiles/quickshell/scripts/cycle-wallpaper;
+      })
+      (pkgs.writeShellApplication {
+        name = "screenshot";
+        runtimeInputs = with pkgs; [ coreutils grim libnotify satty slurp wl-clipboard ];
+        text = builtins.readFile ../dotfiles/scripts/screenshot;
+      })
+      (pkgs.writeShellApplication {
+        name = "terminal-here";
+        runtimeInputs = with pkgs; [ coreutils foot gnugrep jq procps sway ];
+        text = builtins.readFile ../dotfiles/scripts/terminal-here;
+      })
+    ];
+
     xdg.configFile = {
       "quickshell".source = ../dotfiles/quickshell;
       "foot".source = ../dotfiles/foot;
       "fuzzel".source = ../dotfiles/fuzzel;
       "fastfetch".source = ../dotfiles/fastfetch;
       "rofi".source = ../dotfiles/rofi;
+      "swaylock/config".source = ../dotfiles/swaylock/config;
       "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Projects/nix-dots/dotfiles/nvim";
       "scripts/ollama" = {
         source = ../dotfiles/scripts/ollama;

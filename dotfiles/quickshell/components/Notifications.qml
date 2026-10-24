@@ -1,5 +1,5 @@
 import Quickshell
-import Quickshell.Hyprland
+import Quickshell.I3
 import Quickshell.Io
 import Quickshell.Services.Notifications
 import Quickshell.Wayland
@@ -16,39 +16,36 @@ Item {
 
     Process {
         id: readNotificationClients
-        command: ["hyprctl", "-j", "clients"]
+        command: ["swaymsg", "-t", "get_tree"]
         stdout: StdioCollector {
             onStreamFinished: {
-                var clients
+                var tree
                 try {
-                    clients = JSON.parse(String(text))
+                    tree = JSON.parse(String(text))
                 } catch (e) {
                     return
                 }
 
-                var bestWorkspace = 0
-                var bestFocusHistory = Number.MAX_VALUE
+                // Windows are the leaves of sway's tree, tiled or floating.
+                var pending = [tree]
+                while (pending.length > 0) {
+                    var node = pending.shift()
+                    var children = (node.nodes || []).concat(node.floating_nodes || [])
+                    pending = pending.concat(children)
+                    if (children.length > 0 || !node.pid) continue
 
-                for (var i = 0; i < clients.length; i++) {
-                    var client = clients[i]
-                    var windowIdentifiers = [appIdentifier(client.class), appIdentifier(client.initialClass)]
+                    var properties = node.window_properties || {}
+                    var windowIdentifiers = [appIdentifier(node.app_id), appIdentifier(properties.class), appIdentifier(properties.instance)]
                     var matches = windowIdentifiers.some(function(windowId) {
                         return identifiersMatch(pendingAppIdentifier, windowId)
                             || identifiersMatch(pendingDesktopIdentifier, windowId)
                     })
 
-                    if (!matches || !client.workspace) continue
-
-                    var focusHistory = Number(client.focusHistoryID)
-                    if (!isFinite(focusHistory)) focusHistory = Number.MAX_VALUE
-                    if (bestWorkspace === 0 || focusHistory < bestFocusHistory) {
-                        bestWorkspace = Number(client.workspace.id) || 0
-                        bestFocusHistory = focusHistory
+                    if (matches) {
+                        I3.dispatch("[con_id=" + String(node.id) + "] focus")
+                        return
                     }
                 }
-
-                if (bestWorkspace !== 0)
-                    Hyprland.dispatch("hl.dsp.focus({ workspace = " + String(bestWorkspace) + " })")
             }
         }
     }
@@ -83,7 +80,7 @@ Item {
         return left === right || left.endsWith(right) || right.endsWith(left)
     }
 
-    function focusNotificationWorkspace(entry) {
+    function focusNotificationWindow(entry) {
         pendingAppIdentifier = appIdentifier(entry.app)
         pendingDesktopIdentifier = appIdentifier(entry.desktopEntry)
         if (!readNotificationClients.running) readNotificationClients.running = true
@@ -145,7 +142,7 @@ Item {
         var entry = notificationModel.get(index)
         var ref = notificationRefs[entry.notificationId]
 
-        focusNotificationWorkspace(entry)
+        focusNotificationWindow(entry)
 
         try {
             if (ref && ref.actions) {

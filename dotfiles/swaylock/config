@@ -1,4 +1,4 @@
-# swaylock for knobwm sessions, styled after dotfiles/hypr/hyprlock.conf.
+#TODO: make look less generic lol
 image=/home/smoo/Pictures/Wallpapers/snow.png
 scaling=fill
 indicator-radius=60

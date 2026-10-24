@@ -1,6 +1,6 @@
 # Select an area, save it to ~/Pictures/Screenshots and copy it to the
 # clipboard; clicking the notification opens it in satty to edit.
-# The same steps as the Print binding in dotfiles/hypr/keybindings.lua.
+# The same steps for every session: bound to Print in knobwm and sway.
 dir="$HOME/Pictures/Screenshots"
 file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
 mkdir -p "$dir"

@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, knobwm, ... }:
 
 {
   imports = [
@@ -18,16 +18,22 @@
 
   # Desktop specific programs
   programs.obs-studio.enable = true;
-  environment.systemPackages = [ pkgs.kdePackages.kdenlive ];
+  environment.systemPackages = [ pkgs.kdePackages.kdenlive pkgs.ddcutil ];
+
+  # The monitor has no backlight to set, so the bar sets its brightness over
+  # DDC/CI with ddcutil, which needs the i2c devices.
+  hardware.i2c.enable = true;
+  users.users.smoo.extraGroups = [ "i2c" ];
 
   fileSystems."/media" = {
     fsType = "ext4";
     options = [ "nofail" "x-gvfs-show" "x-gvfs-name=Games" ];
   };
 
-  # Add this to skip login after decrypt (for now thats straight into Hyprland)
-  # services.greetd.settings.initial_session = {
-  #   command = "${config.programs.hyprland.package}/bin/start-hyprland";
-  #   user = "smoo";
-  # };
+  # Skip login after decrypt
+  services.greetd.settings.initial_session = {
+    command = "${config.programs.sway.package}/bin/sway";
+    # command = "${pkgs.callPackage "${knobwm}/nix/package.nix" { }}/bin/start-knobwm";
+    user = "smoo";
+  };
 }
