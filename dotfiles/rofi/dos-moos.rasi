@@ -1,19 +1,21 @@
 * {
-    background: #131516;
-    background-alt: #1b1f1d;
-    foreground: #F8EBE3;
-    muted: #819890;
-    border: #A5B5AB;
-    inactive-border: #35373A;
-    selected: #33403a;
-    critical: #F0334A;
+    background: #000000;
+    background-alt: #000000;
+    foreground: #FFFFFF;
+    muted: #8A8A8A;
+    border: #FFFFFF;
+    inactive-border: #3A3A3A;
+    selected: #FFFFFF;
+    selected-text: #000000;
+    critical: #FF3355;
 }
 
 window {
     width: 560px;
-    border: 1px;
-    border-color: @border;
-    border-radius: 4px;
+    /* border: 1px; */
+    border: 0px;
+    /* border-color: @border; */
+    border-radius: 0px;
     padding: 0px;
     background-color: @background;
 }
@@ -53,13 +55,17 @@ element {
     spacing: 10px;
     border: 1px;
     border-color: transparent;
-    border-radius: 4px;
+    border-radius: 0px;
     background-color: transparent;
 }
 
 element selected.normal {
     border-color: @border;
     background-color: @selected;
+}
+
+element-text selected.normal {
+    text-color: @selected-text;
 }
 
 element normal.urgent,
