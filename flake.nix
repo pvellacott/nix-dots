@@ -3,7 +3,7 @@
   description = "smoo NixOS config";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-opencode.url = "github:NixOS/nixpkgs/dc5d91f840324650bac8c379428c7037a416959a";
+    nixpkgs-opencode.url = "github:NixOS/nixpkgs/1c89083e451e891152365b799595cf7790a43325";
     slippi = {
       url = "github:lytedev/slippi-nix";
       inputs.nixpkgs.follows = "nixpkgs";
