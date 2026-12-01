@@ -32,8 +32,8 @@
 
   # Skip login after decrypt
   services.greetd.settings.initial_session = {
-    command = "${config.programs.sway.package}/bin/sway";
-    # command = "${pkgs.callPackage "${knobwm}/nix/package.nix" { }}/bin/start-knobwm";
+    # command = "${config.programs.sway.package}/bin/sway";
+    command = "${pkgs.callPackage "${knobwm}/nix/package.nix" { }}/bin/start-knobwm";
     user = "smoo";
   };
 }
