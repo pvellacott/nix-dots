@@ -121,11 +121,24 @@
         "type": "github"
       }
     },
+    "knobar": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796106753,
+        "narHash": "sha256-wsSh2h4ikpcV7SwbMWSnTbgtW17obI5EjKt7Wpv2M5c=",
+        "path": "/home/smoo/Projects/knobar",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/smoo/Projects/knobar",
+        "type": "path"
+      }
+    },
     "knobwm": {
       "flake": false,
       "locked": {
-        "lastModified": 1791176146,
-        "narHash": "sha256-lGFM91ETEGB5qdyCHMqvX/iN17yf+UU4LpwtLGM2C7g=",
+        "lastModified": 1796080651,
+        "narHash": "sha256-Pz1g1XDz6iL7u8bJ9QuxZhGj+0QQnkMkaBkvZyz6Ou0=",
         "path": "/home/smoo/Projects/knobwm",
         "type": "path"
       },
@@ -168,11 +181,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1786943417,
-        "narHash": "sha256-b4qgjdFtlz5TAZ1Hi7DFJeqX3sjaDUnrwr9OO+O1rM0=",
+        "lastModified": 1795963614,
+        "narHash": "sha256-n1a5xx+EsopmJXtW7iCKm/ZdWxndx4FJT8ZFpGbvkXo=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0dd31db7e6dbf9ce05697c4545f6fe01accec994",
+        "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9",
         "type": "github"
       },
       "original": {
@@ -186,6 +199,7 @@
       "inputs": {
         "claude-code": "claude-code",
         "home-manager": "home-manager",
+        "knobar": "knobar",
         "knobwm": "knobwm",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-opencode": "nixpkgs-opencode",

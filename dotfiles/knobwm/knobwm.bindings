@@ -1,9 +1,10 @@
 # knobwm keybindings.
-# Restart knobwm after editing.
+# Reload knobwm (Super+Shift+r) after editing.
 # Modifiers: Ctrl, Super, Alt, Shift. Key names are case-sensitive XKB names.
 # Flags go before '=': 'locked' keeps a binding working while the session is
 # locked, and 'repeat' runs it again for as long as the key is held.
 close = Super+c
+reload = Super+Shift+r
 exit = Super+m
 toggle_fullscreen = Super+f
 toggle_floating = Super+v
@@ -27,7 +28,9 @@ launch = Super+e thunar
 launch = Super+b firefox
 launch = Super+Ctrl+l loginctl lock-session
 launch = Print screenshot
-launch = Super+Ctrl+space cycle-wallpaper
+# launch = Super+Ctrl+space cycle-wallpaper
+launch = Super+Ctrl+Alt+space pkill -USR2 knobar
+launch = Super+Ctrl+b pkill -USR1 knobar
 
 # Media and hardware keys.
 launch locked repeat = XF86AudioRaiseVolume wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+

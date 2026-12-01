@@ -6,11 +6,13 @@ config_dir=${XDG_CONFIG_HOME:-$HOME/.config}/knobwm
 # Portals and other D-Bus or systemd user services need to find this session;
 # without that, screen sharing and file pickers break.
 dbus-update-activation-environment --systemd \
-    WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE
+  WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE
 
 # Output modes are per machine, so only hosts with a kanshi config run it.
 if [[ -e $config_dir/kanshi ]]; then
-    kanshi -c "$config_dir/kanshi" &
+  kanshi -c "$config_dir/kanshi" &
 fi
+wbg "$HOME/Pictures/Wallpapers/trees.png" &
+fnott &
 swayidle -w -C "$config_dir/swayidle" &
-quickshell -p "$config_dir/quickshell" &
+knobar &

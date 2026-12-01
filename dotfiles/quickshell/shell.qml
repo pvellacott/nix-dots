@@ -26,9 +26,6 @@ ShellRoot {
         }
     }
 
-    Wallpaper {}
-    Notifications {}
-
     Variants {
         model: Quickshell.screens
 

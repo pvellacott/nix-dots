@@ -1,8 +1,10 @@
-{ config, pkgs, ... }:
+{ config, pkgs, knobar, ... }:
 
 # Sway, in tuigreet's session menu (F3) next to knobwm. The NixOS module also
 # sets up the wlr and GTK portals, polkit and swaylock's PAM service.
 let
+  knobarPackage = pkgs.callPackage "${knobar}/nix/package.nix" { };
+
   # Output modes are per machine.
   outputConfigs = {
     boxtop = ../hosts/desktop/sway-outputs;
@@ -18,11 +20,11 @@ in {
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = [ knobarPackage ] ++ (with pkgs; [
     # Desktop shell / application launcher
     foot
-    quickshell
     fuzzel
+    wbg
 
     # Session management
     swayidle
@@ -31,11 +33,14 @@ in {
     # Clipboard and notifications
     wl-clipboard
     libnotify
+    fnott
 
     # Hardware and media controls
+    bluetui
     brightnessctl
     playerctl
-  ];
+    wiremix
+  ]);
 
   home-manager.users.smoo.xdg.configFile = {
     "sway/config".source = ../dotfiles/sway/config;

@@ -14,13 +14,17 @@
       url = "path:/home/smoo/Projects/knobwm";
       flake = false;
     };
+    knobar = {
+      url = "path:/home/smoo/Projects/knobar";
+      flake = false;
+    };
     claude-code.url = "github:ryoppippi/nix-claude-code";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = { nixpkgs, nixpkgs-opencode, slippi, knobwm, claude-code, home-manager, ... }:
+  outputs = { nixpkgs, nixpkgs-opencode, slippi, knobwm, knobar, claude-code, home-manager, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -66,7 +70,7 @@
       mkHost = hostname:
         nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit opencodePkgs claudePkgs slippi knobwm; };
+          specialArgs = { inherit opencodePkgs claudePkgs slippi knobwm knobar; };
           modules = [
             ./hosts/${hostname}
             ./modules/home.nix

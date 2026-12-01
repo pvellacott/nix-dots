@@ -9,7 +9,9 @@ include ~/.config/sway/outputs
 
 ### Programs
 
-exec quickshell -p ~/.config/quickshell
+exec wbg ~/Pictures/Wallpapers/moutain6.png
+exec fnott
+exec knobar
 exec swayidle -w -C ~/.config/sway/swayidle
 
 ### Keybindings
@@ -27,9 +29,9 @@ bindsym $mod+j layout toggle split
 bindsym $mod+Ctrl+l exec loginctl lock-session
 bindsym Print exec screenshot
 
-bindsym $mod+Ctrl+space exec cycle-wallpaper
-bindsym $mod+Ctrl+Alt+space exec quickshell ipc call bar toggleColors
-bindsym $mod+Ctrl+b exec quickshell ipc call bar toggle
+# bindsym $mod+Ctrl+space exec cycle-wallpaper
+bindsym $mod+Ctrl+Alt+space exec pkill -USR2 knobar
+bindsym $mod+Ctrl+b exec pkill -USR1 knobar
 
 # Move focus, or the focused window with Shift.
 bindsym $mod+Left focus left

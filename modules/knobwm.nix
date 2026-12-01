@@ -1,9 +1,10 @@
-{ config, lib, pkgs, knobwm, ... }:
+{ config, lib, pkgs, knobwm, knobar, ... }:
 
 # knobwm made on top of river. It's the default session; Sway is still in tuigreet's session menu (F3).
 # The package and its session script come from the knobwm repository.
 let
   knobwmPackage = pkgs.callPackage "${knobwm}/nix/package.nix" { };
+  knobarPackage = pkgs.callPackage "${knobar}/nix/package.nix" { };
 
   # Output modes are per machine.
   kanshiConfigs = {
@@ -15,13 +16,16 @@ in {
 
   # knobwm is the default session; F3 picks another
   services.greetd.settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --user-menu --asterisks --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --cmd ${knobwmPackage}/bin/start-knobwm";
-  environment.systemPackages = [ knobwmPackage ]
-    # knobwm session programs, started by dotfiles/knobwm/autostart. River there for knob
+  environment.systemPackages = [ knobwmPackage knobarPackage ]
+    # knobwm session programs, started by dotfiles/knobwm/autostart and knobar.
     ++ (with pkgs; [
+      bluetui
+      fnott
       kanshi
-      quickshell
       swayidle
       swaylock
+      wbg
+      wiremix
       wlopm
     ]);
 
@@ -37,18 +41,23 @@ in {
     };
   };
 
-  home-manager.users.smoo.xdg.configFile = {
-    "knobwm/knobwm.conf".source = ../dotfiles/knobwm/knobwm.conf;
-    "knobwm/knobwm.bindings".source = ../dotfiles/knobwm/knobwm.bindings;
-    "knobwm/autostart" = {
-      source = ../dotfiles/knobwm/autostart;
-      executable = true;
+  home-manager.users.smoo = { config, ... }: {
+    xdg.configFile = {
+      "knobwm/knobwm.conf".source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/Projects/nix-dots/dotfiles/knobwm/knobwm.conf";
+      "knobwm/knobwm.bindings".source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/Projects/nix-dots/dotfiles/knobwm/knobwm.bindings";
+      "knobwm/autostart" = {
+        source = ../dotfiles/knobwm/autostart;
+        executable = true;
+      };
+      "knobwm/swayidle".source = ../dotfiles/knobwm/swayidle;
+      "knobar/knobar.conf".source = config.lib.file.mkOutOfStoreSymlink
+        "${config.home.homeDirectory}/Projects/nix-dots/dotfiles/knobwm/knobar.conf";
+      # xdg-desktop-portal-wlr reads a file named after XDG_CURRENT_DESKTOP first.
+      "xdg-desktop-portal-wlr/knobwm".source = ../dotfiles/knobwm/portal-wlr.conf;
+    } // lib.optionalAttrs (kanshiConfig != null) {
+      "knobwm/kanshi".source = kanshiConfig;
     };
-    "knobwm/swayidle".source = ../dotfiles/knobwm/swayidle;
-    "knobwm/quickshell".source = ../dotfiles/knobwm/quickshell;
-    # xdg-desktop-portal-wlr reads a file named after XDG_CURRENT_DESKTOP first.
-    "xdg-desktop-portal-wlr/knobwm".source = ../dotfiles/knobwm/portal-wlr.conf;
-  } // lib.optionalAttrs (kanshiConfig != null) {
-    "knobwm/kanshi".source = kanshiConfig;
   };
 }

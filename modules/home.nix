@@ -9,13 +9,6 @@
 
     # Commands bound in both sway and knobwm, whose bindings can't run shell syntax.
     home.packages = [
-      # The bar's wallpaper changer. It writes the state file that the bar's
-      # components/Wallpaper.qml watches.
-      (pkgs.writeShellApplication {
-        name = "cycle-wallpaper";
-        runtimeInputs = with pkgs; [ coreutils libnotify ];
-        text = builtins.readFile ../dotfiles/quickshell/scripts/cycle-wallpaper;
-      })
       (pkgs.writeShellApplication {
         name = "screenshot";
         runtimeInputs = with pkgs; [ coreutils grim libnotify satty slurp wl-clipboard ];
@@ -29,7 +22,7 @@
     ];
 
     xdg.configFile = {
-      "quickshell".source = ../dotfiles/quickshell;
+      "fnott".source = ../dotfiles/fnott;
       "foot".source = ../dotfiles/foot;
       "fuzzel".source = ../dotfiles/fuzzel;
       "fastfetch".source = ../dotfiles/fastfetch;
@@ -84,8 +77,9 @@
 
       shellAliases = {
         rebuild = "sudo nixos-rebuild switch --flake 'path:/home/smoo/Projects/nix-dots#desktop'";
+        borzoi = "nix flake update nixpkgs --flake 'path:/home/smoo/Projects/nix-dots'";
+        knobupdate = "nix flake update knobwm knobar --flake 'path:/home/smoo/Projects/nix-dots'";
         rebuild-laptop = "sudo nixos-rebuild switch --flake 'path:/home/smoo/Projects/nix-dots#braptop'";
-        qsr = "quickshell kill && quickshell --daemonize -p ~/.config/quickshell";
         vim = "nvim";
         c = "opencode";
         ollama = "PATH=${pkgs.curl}/bin:$PATH ${pkgs.bash}/bin/bash ${config.xdg.configHome}/scripts/ollama";
