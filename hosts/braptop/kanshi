@@ -1,0 +1,5 @@
+# A profile applies when exactly its outputs are connected.
+
+profile undocked {
+    output eDP-1 enable position 0,0 scale 1
+}

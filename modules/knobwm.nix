@@ -9,8 +9,9 @@ let
   # Output modes are per machine.
   kanshiConfigs = {
     boxtop = ../hosts/desktop/kanshi;
+    braptop = ../hosts/braptop/kanshi;
   };
-  kanshiConfig = kanshiConfigs.${config.networking.hostName} or null;
+  kanshiConfig = kanshiConfigs.${config.networking.hostName};
 in {
   services.displayManager.sessionPackages = [ knobwmPackage ];
 
@@ -56,7 +57,6 @@ in {
         "${config.home.homeDirectory}/Projects/nix-dots/dotfiles/knobwm/knobar.conf";
       # xdg-desktop-portal-wlr reads a file named after XDG_CURRENT_DESKTOP first.
       "xdg-desktop-portal-wlr/knobwm".source = ../dotfiles/knobwm/portal-wlr.conf;
-    } // lib.optionalAttrs (kanshiConfig != null) {
       "knobwm/kanshi".source = kanshiConfig;
     };
   };
